@@ -1,0 +1,20 @@
+services:
+  app:
+   
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    depends_on:
+      - ollama    
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+
+
+  ollama:
+    build:
+      context: .
+      dockerfile: Dockerfile.ollama
+    ports:
+      - "11434:11434"
+
+    
